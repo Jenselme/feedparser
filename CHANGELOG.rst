@@ -15,10 +15,33 @@ Unreleased
 
 Please see the fragment files in the `changelog.d directory`_.
 
-..  _changelog.d directory: https://github.com/kurtmckee/feedparser/tree/master/changelog.d
+..  _changelog.d directory: https://github.com/kurtmckee/feedparser/tree/main/changelog.d
 
 
 ..  scriv-insert-here
+
+6.0.14 - 2026-07-30
+===================
+
+*   Upgrade to feedparser-sgmllib 2.0.0. (#585)
+
+6.0.13 - 2026-07-28
+===================
+
+Python support
+--------------
+
+*   Drop support for Python 3.9 and lower.
+
+Changed
+-------
+
+*   Migrate from ``sgmllib3k`` to ``feedparser-sgmllib``.
+
+Fixed
+-----
+
+*   Resolve package build warnings.
 
 6.0.12 - 2025-09-10
 ===================

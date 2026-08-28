@@ -21,21 +21,23 @@ jobs:
               - "3.11"
               - "3.12"
               - "3.13"
-            cpython-beta: "3.14"
-            pypys:
-              - "3.11"
-            tox-factors:
-              - "chardet"
+              - "3.14"
+            cpython-beta: "3.15"
+            cache-paths:
+              - ".mypy_cache/"
             cache-key-hash-files:
+              - "docs/conf.py"
               - "pyproject.toml"
               - "requirements/*/requirements.txt"
+            tox-skip-environments:
+              - "coverage-html"
 
             # macOS and Windows tests target only the upper and lower CPython versions.
           - name: "macOS"
             runner: "macos-latest"
             cpythons:
               - "3.10"
-              - "3.13"
+              - "3.14"
             tox-factors:
               - "chardet"
             cache-key-hash-files:
@@ -46,27 +48,13 @@ jobs:
             runner: "windows-latest"
             cpythons:
               - "3.10"
-              - "3.13"
+              - "3.14"
             tox-factors:
               - "chardet"
             cache-key-hash-files:
               - "pyproject.toml"
               - "requirements/*/requirements.txt"
 
-          - name: "Quality"
-            runner: "ubuntu-latest"
-            cpythons:
-              - "3.13"
-            tox-environments:
-              - "docs"
-              - "mypy"
-            cache-paths:
-              - ".mypy_cache/"
-            cache-key-hash-files:
-              - "docs/conf.py"
-              - "pyproject.toml"
-              - "requirements/*/requirements.txt"
-
-    uses: "kurtmckee/github-workflows/.github/workflows/tox.yaml@ca26472ada33aa277527450aa46436f530e3d2c1" # v1.4
+    uses: "kurtmckee/github-workflows/.github/workflows/tox.yaml@19c3c069be51d3bfc3ac73e85e81b2b1646e91a8" # v1.7
     with:
       config: "${{ toJSON(matrix) }}"
